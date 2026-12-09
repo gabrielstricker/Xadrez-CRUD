@@ -5,7 +5,7 @@ node_modules/
 dist/
 
 # Generated Prisma Client
-/src/generated/prisma/
+/backend/src/generated/prisma/
 
 # Environment variables
 .env
@@ -20,3 +20,5 @@ dist/
 # SQLite database
 *.db
 *.db-journal
+# Vite
+frontend/dist/
