@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import { jogadorRoutes } from './routes/jogador.routes.js';
 import { authRoutes } from './routes/auth.routes.js';
+import { authMiddleware } from './middlewares/auth.middleware.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
 
 const app = express();
@@ -12,7 +13,8 @@ app.use(cors());
 // Rotas públicas
 app.use('/auth', authRoutes);
 
-app.use('/jogadores', jogadorRoutes);
+// Rotas privadas: só passam com token JWT válido
+app.use('/jogadores', authMiddleware, jogadorRoutes);
 
 // Sempre por último
 app.use(errorMiddleware);

@@ -1,0 +1,30 @@
+### Arquivo de testes da API (extensão "REST Client" do VS Code)
+### Clique em "Send Request" em cima de cada bloco.
+
+@base = http://localhost:3001
+@token = COLE_AQUI_O_TOKEN_DO_LOGIN
+
+### Cadastro
+POST {{base}}/auth/cadastro
+Content-Type: application/json
+
+{ "usuario": "gabriel", "email": "gabriel@email.com", "senha": "1234", "confirmarSenha": "1234" }
+
+### Cadastro com e-mail repetido (espera 409)
+POST {{base}}/auth/cadastro
+Content-Type: application/json
+
+{ "usuario": "outro", "email": "gabriel@email.com", "senha": "1234", "confirmarSenha": "1234" }
+
+### Login (copie o "token" da resposta para a variável @token acima)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "usuario": "gabriel", "senha": "1234" }
+
+### Quem sou eu
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Rota privada SEM token (espera 401)
+GET {{base}}/jogadores
