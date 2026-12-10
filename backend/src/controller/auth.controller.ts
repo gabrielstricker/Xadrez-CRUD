@@ -15,4 +15,8 @@ export class AuthController {
         res.status(200).json(resultado);
     }
 
+    // Devolve os dados de quem está logado (vem do token)
+    async me(req: Request, res: Response) {
+        res.status(200).json(req.usuario);
+    }
 }
