@@ -24,5 +24,6 @@ model Jogador {
   titulo           String
   rating           Int
   imagem           String
+  chessComUsername String?  // liga o jogador ao perfil na API externa do Chess.com
   createdAt        DateTime @default(now())
 }
