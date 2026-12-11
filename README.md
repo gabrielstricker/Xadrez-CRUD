@@ -84,3 +84,18 @@ Acesse http://localhost:5173.
 | PUT | `/jogadores/:id` | sim | Atualiza jogador |
 | DELETE | `/jogadores/:id` | sim | Remove jogador |
 | GET | `/chesscom/:username` | sim | Perfil + ratings no Chess.com |
+
+## Screenshots
+
+| Login (validação) | Cadastro (validação) |
+|---|---|
+| ![Login](docs/screenshots/01-login-validacao.png) | ![Cadastro](docs/screenshots/02-cadastro-validacao.png) |
+
+| Lista de jogadores | Formulário |
+|---|---|
+| ![Lista](docs/screenshots/03-lista.png) | ![Formulário](docs/screenshots/04-form-validacao.png) |
+
+| Detalhe + dados do Chess.com | Busca no Chess.com |
+|---|---|
+| ![Detalhe](docs/screenshots/06-detalhe.png) | ![Chess.com](docs/screenshots/07-chesscom.png) |
+
