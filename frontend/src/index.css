@@ -178,3 +178,15 @@ img { display: block; }
 .rating-box { background: var(--fundo); border-radius: 10px; padding: .75rem; display: flex; flex-direction: column; gap: .2rem; }
 .rating-box span { font-size: .78rem; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .05em; }
 .rating-box strong { font: 800 1.4rem 'Fraunces', serif; }
+
+/* ===== Responsivo ===== */
+@media (max-width: 760px) {
+  .auth-painel { grid-template-columns: 1fr; }
+  .auth-marca { padding: 2rem; }
+  .topo { flex-wrap: wrap; gap: .75rem; padding: .9rem 1rem; }
+  .menu { order: 3; flex-basis: 100%; overflow-x: auto; }
+  .conteudo { padding: 1.5rem 1rem 3rem; }
+  .form-grade, .ratings { grid-template-columns: 1fr 1fr; }
+  .detalhe-topo, .perfil { flex-direction: column; align-items: flex-start; }
+  .cabecalho-pagina { flex-direction: column; align-items: flex-start; }
+}

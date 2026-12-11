@@ -6,6 +6,7 @@ import Cadastro from './pages/Cadastro'
 import Jogadores from './pages/Jogadores'
 import JogadorDetalhe from './pages/JogadorDetalhe'
 import JogadorForm from './pages/JogadorForm'
+import ChessCom from './pages/ChessCom'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/jogadores/novo" element={<JogadorForm />} />
           <Route path="/jogadores/:id" element={<JogadorDetalhe />} />
           <Route path="/jogadores/:id/editar" element={<JogadorForm />} />
+          <Route path="/chesscom" element={<ChessCom />} />
         </Route>
       </Route>
 
