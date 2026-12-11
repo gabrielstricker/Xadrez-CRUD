@@ -13,10 +13,16 @@ export class ChessComService {
         const nome = username.trim().toLowerCase();
 
         // As duas requisições são independentes, então rodam em paralelo
-        const [respPerfil, respStats] = await Promise.all([
-            fetch(`${BASE_URL}/player/${encodeURIComponent(nome)}`, { headers: HEADERS }),
-            fetch(`${BASE_URL}/player/${encodeURIComponent(nome)}/stats`, { headers: HEADERS }),
-        ]);
+        let respPerfil: Response;
+        let respStats: Response;
+        try {
+            [respPerfil, respStats] = await Promise.all([
+                fetch(`${BASE_URL}/player/${encodeURIComponent(nome)}`, { headers: HEADERS }),
+                fetch(`${BASE_URL}/player/${encodeURIComponent(nome)}/stats`, { headers: HEADERS }),
+            ]);
+        } catch {
+            throw new AppError("Não foi possível conectar ao Chess.com", 502);
+        }
 
         if (respPerfil.status === 404) {
             throw new AppError("Jogador não encontrado no Chess.com", 404);
