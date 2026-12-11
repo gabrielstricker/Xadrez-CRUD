@@ -28,3 +28,40 @@ Authorization: Bearer {{token}}
 
 ### Rota privada SEM token (espera 401)
 GET {{base}}/jogadores
+
+### Listar jogadores (com busca opcional)
+GET {{base}}/jogadores?busca=Magnus
+Authorization: Bearer {{token}}
+
+### Criar jogador
+POST {{base}}/jogadores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Magnus Carlsen",
+  "pais": "Noruega",
+  "titulo": "GM",
+  "rating": 2833,
+  "imagem": "https://images.chesscomfiles.com/uploads/v1/user/3889224.121e2094.200x200o.361c2f8a59c2.jpeg",
+  "chessComUsername": "magnuscarlsen"
+}
+
+### Buscar por id
+GET {{base}}/jogadores/1
+Authorization: Bearer {{token}}
+
+### Atualizar
+PUT {{base}}/jogadores/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "nome": "Magnus Carlsen", "pais": "Noruega", "titulo": "GM", "rating": 2840, "imagem": "https://exemplo.com/magnus.png" }
+
+### Remover
+DELETE {{base}}/jogadores/1
+Authorization: Bearer {{token}}
+
+### API externa: perfil no Chess.com
+GET {{base}}/chesscom/hikaru
+Authorization: Bearer {{token}}
