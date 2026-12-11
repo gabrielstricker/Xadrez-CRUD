@@ -4,6 +4,8 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Cadastro from './pages/Cadastro'
 import Jogadores from './pages/Jogadores'
+import JogadorDetalhe from './pages/JogadorDetalhe'
+import JogadorForm from './pages/JogadorForm'
 
 export default function App() {
   return (
@@ -16,6 +18,9 @@ export default function App() {
       <Route element={<PrivateRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Jogadores />} />
+          <Route path="/jogadores/novo" element={<JogadorForm />} />
+          <Route path="/jogadores/:id" element={<JogadorDetalhe />} />
+          <Route path="/jogadores/:id/editar" element={<JogadorForm />} />
         </Route>
       </Route>
 
